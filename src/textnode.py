@@ -1,4 +1,5 @@
 from enum import Enum
+from htmlnode import LeafNode
 
 
 class TextType(Enum): 
@@ -11,7 +12,7 @@ class TextType(Enum):
 
 
 class TextNode:
-    def __init__(self, text, text_type, url=None) -> None:
+    def __init__(self, text: str, text_type: TextType, url: str=None) -> None:
         self.text = text
         self.text_type = text_type
         self.url = url
@@ -22,4 +23,27 @@ class TextNode:
     def __repr__(self) -> str:
         return f"TextNode({self.text}, {self.text_type.value}, {self.url})"
 
+    def to_html(self) -> LeafNode:
+        value = self.text
+        props = {}
+
+        match self.text_type:
+            case TextType.PLAIN_TEXT:
+                tag = None
+            case TextType.BOLD_TEXT:
+                tag = "b"
+            case TextType.ITALIC_TEXT:
+                tag = "i"
+            case TextType.CODE_TEXT:
+                tag = "code"
+            case TextType.LINK:
+                tag = "a"
+                props = {"href": self.url}
+            case TextType.IMAGE:
+                tag = "img"
+                value = None
+                props = {"src": url, "alt": self.text}
+            case _:
+                raise ValueError("TextType not supported")
+        return LeafNode(tag, value, props)
 

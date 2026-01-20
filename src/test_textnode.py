@@ -26,6 +26,11 @@ class TestTextNode(unittest.TestCase):
         node10 = TextNode("This is a link", TextType.LINK, "https://boot.dev")
         self.assertNotEqual(node9, node10)
 
+    def test_to_html(self):
+        node = TextNode("This is a text node", TextType.PLAIN_TEXT)
+        html_node = node.to_html()
+        self.assertEqual(html_node.tag, None)
+        self.assertEqual(html_node.value, "This is a text node")
 
 if __name__ == "__main__":
     unittest.main()

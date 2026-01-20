@@ -31,7 +31,35 @@ class TestParentNode(unittest.TestCase):
             node2.to_html()
 
     def test_to_html(self):
-        raise NotImplementedError
+        node = ParentNode("p",[
+            LeafNode("b", "Bold text"),
+            LeafNode(None, "Normal text"),
+            LeafNode("i", "italic text"),
+            LeafNode(None, "Normal text"),
+        ])
+        self.assertEqual(node.to_html(), "<p><b>Bold text</b>Normal text<i>italic text</i>Normal text</p>")
+
+        node2 = ParentNode("div", [])
+        node3 = ParentNode("p", [
+            LeafNode("b", "Bold text"),
+            LeafNode(None, "Normal text"),
+            LeafNode("i", "italic text"),
+            LeafNode(None, "Normal text"),
+            node2
+        ])
+        self.assertEqual(node3.to_html(), "<p><b>Bold text</b>Normal text<i>italic text</i>Normal text<div></div></p>")
+
+
+        node4 = ParentNode("div", [LeafNode("p", "Text")])
+        node5 = ParentNode("p", [
+            LeafNode("b", "Bold text"),
+            LeafNode(None, "Normal text"),
+            LeafNode("i", "italic text"),
+            LeafNode(None, "Normal text"),
+            node4
+        ])
+        self.assertEqual(node5.to_html(), "<p><b>Bold text</b>Normal text<i>italic text</i>Normal text<div><p>Text</p></div></p>")
+        
 
 
 class TestLeafNode(unittest.TestCase):
